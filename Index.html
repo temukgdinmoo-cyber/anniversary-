@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Barsbold ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #ffd6e7, #fff0f6, #ffc1da);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #6b3450;
+}
+
+body::before {
+    content: "♡  🎀  ♡  🎀  ♡  🎀  ♡";
+    position: fixed;
+    top: 15px;
+    width: 100%;
+    text-align: center;
+    color: #ff79ad;
+    font-size: 20px;
+    opacity: .7;
+}
+
+.container {
+    width: 92%;
+    max-width: 430px;
+    min-height: 570px;
+    background: rgba(255,255,255,.82);
+    border: 3px solid #ffafd0;
+    border-radius: 35px;
+    box-shadow: 0 15px 50px rgba(220, 75, 130, .2);
+    padding: 30px 25px;
+    text-align: center;
+    position: relative;
+}
+
+.hello {
+    font-size: 75px;
+    margin-bottom: 5px;
+}
+
+h1 {
+    color: #f05b98;
+    margin: 8px 0;
+}
+
+h2 {
+    color: #ed6a9f;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+button {
+    border: none;
+    background: #ff83b5;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 8px;
+    box-shadow: 0 5px 12px rgba(240, 91, 152, .25);
+    transition: .2s;
+}
+
+button:hover {
+    transform: scale(1.06);
+    background: #f45b9a;
+}
+
+.option {
+    display: block;
+    width: 100%;
+    background: #fff;
+    color: #d95591;
+    border: 2px solid #ffc0d9;
+    box-shadow: none;
+    margin: 10px 0;
+}
+
+.option:hover {
+    background: #ffe3ef;
+}
+
+.hidden {
+    display: none;
+}
+
+.progress {
+    width: 100%;
+    height: 8px;
+    background: #ffe0ec;
+    border-radius: 20px;
+    margin: 20px 0;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #ff75aa;
+    border-radius: 20px;
+    transition: .4s;
+}
+
+.heart {
+    position: fixed;
+    animation: float 5s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.reveal {
+    font-size: 38px;
+    color: #ef4e92;
+    font-weight: 700;
+    animation: pop .8s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(.3); opacity: 0; }
+    70% { transform: scale(1.15); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin-top: 15px;
+}
+
+.day {
+    padding: 9px 2px;
+    border-radius: 10px;
+    background: #fff0f6;
+    color: #d6538d;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.day:hover {
+    background: #ff9bc3;
+    color: white;
+}
+
+.selected {
+    background: #ff6fa8 !important;
+    color: white !important;
+}
+
+.month-title {
+    color: #e85b96;
+    font-size: 19px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- INTRO -->
+    <section id="intro">
+        <div class="hello">🎀</div>
+
+        <h1>Hey Barsbold ♡</h1>
+
+        <p>
+            I made you a tiny little quiz...
+            <br>
+            Don't overthink your answers 👀
+        </p>
+
+        <button onclick="startQuiz()">Start the quiz 💗</button>
+    </section>
+
+
+    <!-- QUIZ -->
+    <section id="quiz" class="hidden">
+
+        <div class="hello">🎀</div>
+
+        <div class="progress">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+
+        <h2 id="question"></h2>
+
+        <div id="answers"></div>
+
+    </section>
+
+
+    <!-- REVEAL -->
+    <section id="reveal" class="hidden">
+
+        <div class="hello">🎀</div>
+
+        <p>Okay...</p>
+
+        <div class="reveal">
+            HAPPY<br>
+            ANNIVERSARY 💗
+        </div>
+
+        <p>
+            You thought that was just a quiz? 😭
+        </p>
+
+        <button onclick="showDate()">There's one more thing... 💌</button>
+
+    </section>
+
+
+    <!-- DATE -->
+    <section id="dateSection" class="hidden">
+
+        <div class="hello">🎀</div>
+
+        <h2>One last question...</h2>
+
+        <p>
+            When should we make our next special day? ♡
+        </p>
+
+        <div id="calendar"></div>
+
+        <button onclick="finishDate()">Choose this date 💗</button>
+
+    </section>
+
+
+    <!-- FINAL -->
+    <section id="final" class="hidden">
+
+        <div class="hello">🎀</div>
+
+        <h1>It's a date! 💗</h1>
+
+        <h2 id="chosenDate"></h2>
+
+        <p>
+            Saved forever in this tiny little website. 🎀
+        </p>
+
+        <p>
+            Happy Anniversary, Barsbold ♡
+            <br><br>
+            I hope we make lots more memories together.
+        </p>
+
+        <div style="font-size:35px;">
+            🎀 💗 🎀 💗 🎀
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+const questions = [
+
+    {
+        q: "Pick your perfect date 🌸",
+        a: ["Movie night 🎬", "Going outside 🌷", "Eating together 🍰", "Just staying together ♡"]
+    },
+
+    {
+        q: "Pick a color 🎀",
+        a: ["Pink 💗", "Black 🖤", "Blue 💙", "White 🤍"]
+    },
+
+    {
+        q: "Choose a snack 🍓",
+        a: ["Strawberries 🍓", "Chocolate 🍫", "Cake 🍰", "Ice cream 🍦"]
+    },
+
+    {
+        q: "What's better?",
+        a: ["Hugs 🫂", "Holding hands ♡", "Talking all night 🌙", "Everything together 💗"]
+    },
+
+    {
+        q: "Last normal question... 👀",
+        a: ["Yes", "Definitely yes", "Obviously yes", "Why are you asking? 😭"]
+    }
+
+];
+
+let current = 0;
+let selectedDate = "";
+
+function startQuiz() {
+
+    document.getElementById("intro").classList.add("hidden");
+    document.getElementById("quiz").classList.remove("hidden");
+
+    showQuestion();
+
+}
+
+function showQuestion() {
+
+    const question = questions[current];
+
+    document.getElementById("question").innerText = question.q;
+
+    const answers = document.getElementById("answers");
+
+    answers.innerHTML = "";
+
+    question.a.forEach(answer => {
+
+        const button = document.createElement("button");
+
+        button.className = "option";
+        button.innerText = answer;
+
+        button.onclick = () => nextQuestion();
+
+        answers.appendChild(button);
+
+    });
+
+    document.getElementById("progress").style.width =
+        ((current) / questions.length * 100) + "%";
+
+}
+
+function nextQuestion() {
+
+    current++;
+
+    if(current >= questions.length) {
+
+        document.getElementById("quiz").classList.add("hidden");
+
+        document.getElementById("reveal").classList.remove("hidden");
+
+        document.getElementById("progress").style.width = "100%";
+
+        createHearts();
+
+    } else {
+
+        showQuestion();
+
+    }
+
+}
+
+function showDate() {
+
+    document.getElementById("reveal").classList.add("hidden");
+
+    document.getElementById("dateSection").classList.remove("hidden");
+
+    createCalendar();
+
+}
+
+function createCalendar() {
+
+    const calendar = document.getElementById("calendar");
+
+    calendar.innerHTML = "";
+
+    // August
+    createMonth("August 2026", 7, 31);
+
+    // September
+    createMonth("September 2026", 8, 30);
+
+}
+
+function createMonth(name, month, days) {
+
+    const calendar = document.getElementById("calendar");
+
+    const title = document.createElement("div");
+
+    title.className = "month-title";
+
+    title.style.gridColumn = "1 / -1";
+
+    title.innerText = name;
+
+    calendar.appendChild(title);
+
+    for(let i = 1; i <= days; i++) {
+
+        const day = document.createElement("div");
+
+        day.className = "day";
+
+        day.innerText = i;
+
+        day.onclick = () => {
+
+            document.querySelectorAll(".day").forEach(d =>
+                d.classList.remove("selected")
+            );
+
+            day.classList.add("selected");
+
+            selectedDate = name + " " + i;
+
+        };
+
+        calendar.appendChild(day);
+
+    }
+
+}
+
+function finishDate() {
+
+    if(selectedDate === "") {
+
+        alert("Pick a date first, silly 🎀");
+
+        return;
+
+    }
+
+    document.getElementById("dateSection").classList.add("hidden");
+
+    document.getElementById("final").classList.remove("hidden");
+
+    document.getElementById("chosenDate").innerText = selectedDate;
+
+    createHearts();
+
+}
+
+function createHearts() {
+
+    for(let i = 0; i < 25; i++) {
+
+        setTimeout(() => {
+
+            const heart = document.createElement("div");
+
+            heart.className = "heart";
+
+            heart.innerText =
+                ["💗","🎀","♡","🌸","💞"][Math.floor(Math.random()*5)];
+
+            heart.style.left =
+                Math.random() * 100 + "vw";
+
+            heart.style.fontSize =
+                (15 + Math.random()*25) + "px";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 5000);
+
+        }, i * 100);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
